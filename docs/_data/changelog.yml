@@ -4,25 +4,25 @@
       version: 1.226.2
       new_features:
         - text: |-
-            Signing policies have a new "Allow self-approval" setting in the approval process. If it is disabled (which is the default for newly created signing policies), submitters can't approve or deny their own signing requests.
+            New option for signing policy approval process: [_Allow self-approval_](projects#signing-policies-approval). Activated for existing signing policies to maintain the previous behavior.            
           issues: [SIGN-9096]
       improvements:
         - text: |-
-            Office macro signing now gives clearer error messages for unsupported or mismatched files, e.g. when a legacy Office file is passed where an Open XML file was expected, or the other way round.
+            Office macro signing: more descriptive error messages for unsupported file types (e.g. .doc files when .docx is expected).
           issues: [SIGN-8991, SIGN-9041]
         - text: |-
-            Improved the top bar layout for very narrow (mobile) viewports.
+            Improved top bar rendering on small screens.
           issues: [SIGN-8989]
       changes:
         - text: |-
-            [OPC/VSIX signing](/artifact-configuration/reference#opc-sign) now replaces existing signatures by default, because the Visual Studio installer can't handle VSIX files with multiple signatures. To keep existing signatures, set the new `append` attribute.
+            [OPC signing](/artifact-configuration/reference#opc-sign) now replaces existing signatures by default. Use the new `append` attribute to keep existing signatures.  (Visual Studio installer does not accept .vsix files with multiple signatures.)
           issues: [SIGN-9050]
       bug_fixes:
         - text: |-
-            Fixed: Authenticode signing created an invalid program name attribute (`SPC_SP_OPUS_INFO`) for PE files without a file description. This caused a garbled program name in the Windows UAC dialog.
+            Fixed: Authenticode signing contained an invalid `programName` attribute (`SPC_SP_OPUS_INFO`) for PE files without a `FileDescription` in their `VERSIONINFO` data. This caused a garbled program name in the Windows UAC dialog. (Introduced in SignPath 1.223.)
           issues: [SIGN-9090]
         - text: |-
-            Fixed: Jar signing with specific GlobalSign certificate chains produced signatures that failed verification. Now only the root certificate is replaced with the cross-signed root.
+            Fixed: JAR signing produced invalid signatures for some GlobalSign certificates. The algorithm that applies [cross certificates](https://support.globalsign.com/ca-certificates/globalsign-cross-certificates) has been improved to avoid this issue.
           issues: [SIGN-9094]
         - text: |-
             Fixed: Downloading the CSV signing request report for large time ranges could fail.
@@ -31,7 +31,7 @@
       version: 1.226.2
       new_features:
         - text: |-
-            The SignService Helm chart now offers an optional Ingress configuration (disabled by default).
+            The SignService Helm chart supports an optional Ingress configuration (disabled by default).
           issues: [SIGN-9042]
 - date: '2026-11-26'
   updates:

@@ -290,7 +290,7 @@ authenticode-attributes:
     - attribute: "`append`"
       default: "`false`"
       values: boolean
-      description: "When true, append the signature to any existing signatures. When false, replace any existing signatures. See below for supported formats."
+      description: "When true, append the signature to any existing signatures. When false, replace all existing signatures. See below for supported formats."
 
 directory-example:
   headers:

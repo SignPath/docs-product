@@ -217,7 +217,7 @@ Note that not all OPC-based formats use OPC signatures:
 
 | Attribute | Default value | Description
 |-----------|---------------|---------------------------------------------------
-| `append`  | `false`       | When `true`, append the signature to any existing signatures. When `false`, replace any existing signatures.
+| `append`  | `false`       | When `true`, append the signature to any existing signatures. When `false`, replace all existing signatures.
 
 {:.panel.info}
 > **No certificate chain support**
