@@ -214,6 +214,11 @@
           issues: [SIGN-8710]
 - date: '2026-09-10'
   updates:
+    github_actions_action:
+      version: 3.0.0
+      breaking_change:
+        - text: |-
+            For self-hosted GitHub Server instances, now requires the new _Pipeline Connector_ instead of the deprecated _GitHub Actions Connector._
     jenkins_plugin:
       version: 5.1.0
       bug_fixes:
