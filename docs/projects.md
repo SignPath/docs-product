@@ -59,14 +59,15 @@ Both types of policies may alternatively use certificates that are issued by an 
 | **Certificate**       | Select the certificate that will be used to sign the artifact
 | **Submitters**        | Select the users that are allowed to submit an artifact (may be regular or [CI users](/users#ci-users))
 
-### Approval process
+### Approval process {#signing-policies-approval}
 
 Select **Use approval process** if you want to require manual approval for each signing request. This is recommended for release-signing.
 
-| Property               | Value                                                                                                                                     | Editions
-|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|------------
-| **Approvers**          | Select the users that are allowed to approve signing requests. They will receive e-mail notifications for each request. 
-| **Required approvals** | Set how many approvals are required. Note that a single _deny_ will abort the request. (Also known as _quorum_ or _k-out-of-n approval_.) | {{ site.data.editions | where: "policy_enforcement.quorum_approval", "true" | map: "name" | join: ", " }} 
+| Property                | Value                                                                                                                                     | Editions
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|------------
+| **Approvers**           | Select the users that are allowed to approve signing requests. They will receive e-mail notifications for each request. 
+| **Required approvals**  | Set how many approvals are required. Note that a single _deny_ will abort the request. (Also known as _quorum_ or _k-out-of-n approval_.) | {{ site.data.editions | where: "policy_enforcement.quorum_approval", "true" | map: "name" | join: ", " }} 
+| **Allow self-approval** | If selected, submitters can approve or deny their own signing requests when also included in _Approvers_.
 
 ### Trusted build system verification {#signing-policy-trusted-build-system}
 
