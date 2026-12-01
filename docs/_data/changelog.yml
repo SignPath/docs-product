@@ -4,7 +4,7 @@
       version: 1.226.2
       new_features:
         - text: |-
-            New option for signing policy approval process: [_Allow self-approval_](projects#signing-policies-approval). Activated for existing signing policies to maintain the previous behavior.            
+            New option for signing policy approval process: [_Allow self-approval_](/projects#signing-policies-approval). Activated for existing signing policies to maintain the previous behavior.            
           issues: [SIGN-9096]
       improvements:
         - text: |-
