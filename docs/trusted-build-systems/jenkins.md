@@ -42,7 +42,6 @@ Include the `submitSigningRequest` and optionally, the `getSignedArtifact` steps
 | Parameter                                  | Default Value                             | Description 
 |--------------------------------------------|-------------------------------------------|--------------
 | `apiTokenCredentialId`                     | `SignPath.ApiToken`                       | ID of the credential containing the **API Token**. Recommended in scope "Global".
-| `trustedBuildSytemTokenCredentialId`       | Configured in global plugin configuration | ID of the credential containing the **Trusted Build System Token**. Needs to be in scope "System".
 | `serviceUnavailableTimeoutInSeconds`       | `600`                                     | Total time in seconds that the step will wait for a single service call to succeed (across several retries).
 | `uploadAndDownloadRequestTimeoutInSeconds` | `300`                                     | HTTP timeout used for upload and download HTTP requests. Defaults to 300.
 | `waitForCompletionTimeoutInSeconds`        | `600`                                     | Maximum time in seconds that the step will wait for the signing request to complete.
