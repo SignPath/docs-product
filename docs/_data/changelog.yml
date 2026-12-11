@@ -21,10 +21,10 @@
           issues: [SIGN-9064]
       changes:
         - text: |-
-            The global malware scanning timeout setting (`signPathMalwareScanningService.scanningTimeout`) has been replaced by a organization-specific setting (`malwareScanningTimeout`).
+            The global malware scanning timeout setting (`signPathMalwareScanningService.scanningTimeout`) has been replaced by an organization-specific setting (`malwareScanningTimeout`).
           issues: [SIGN-9109]
         - text: |-
-            New AdministrationUtility command `InviteInteractiveUser` to invite a user into an organization, e.g. if no organization administrator is left.
+            New AdministrationUtility command `InviteInteractiveUser` to invite an user into an organization, e.g. if no organization administrator is left.
           issues: [SIGN-9009]
 - date: '2026-12-01'
   updates:
