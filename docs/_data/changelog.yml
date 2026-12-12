@@ -4,14 +4,14 @@
       version: 1.227.0
       improvements:
         - text: |-
-            Added retries for failed [webhook](/build-system-integration#webhook-notifications) calls.
+            Added retries for failed [webhook](/build-system-integration#webhook-notifications) requests.
           issues: [SIGN-2642]
         - text: |-
             The `GET /v1/{organizationId}/SigningRequests` REST API now returns 500 signing requests per batch (was 100).
           issues: [SIGN-9069]
       bug_fixes:
         - text: |-
-            Fixed: Invalid path patterns in artifact configurations (e.g. `<include path="." min-matches="0" />`) caused a system error instead of a descriptive error message.
+            Fixed: Some invalid path patterns in artifact configurations caused a system error instead of a descriptive error message. (e.g. `path="." min-matches="0"`) 
           issues: [SIGN-9039]
     self_hosted_installations:
       version: 1.227.0
@@ -24,7 +24,7 @@
             The global malware scanning timeout setting (`signPathMalwareScanningService.scanningTimeout`) has been replaced by an organization-specific setting (`malwareScanningTimeout`).
           issues: [SIGN-9109]
         - text: |-
-            New AdministrationUtility command `InviteInteractiveUser` to invite a user into an organization, e.g. if no organization administrator is left.
+            New AdministrationUtility command `InviteInteractiveUser` to invite a user into an organization.
           issues: [SIGN-9009]
 - date: '2026-12-01'
   updates:
