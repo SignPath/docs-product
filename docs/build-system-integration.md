@@ -263,7 +263,7 @@ For Azure DevOps, you can use build pipeline tasks from the [official SignPath e
 
 ## Webhook notifications
 
-If you want to react on completed signing requests, you can add a **Webhook** **notification** in your project's **Integration** section.
+To react on completed signing requests, you can add a Webhook notification to your project.
 
 For each completed signing request, SignPath will post the following JSON information to the specified URL:
 
@@ -275,6 +275,7 @@ For each completed signing request, SignPath will post the following JSON inform
 }
 ~~~
 
+Failed webhook requests will be repeated up to 5 times in increasing intervals.
 
 {:.panel.info}
 > **Status changes triggers**
