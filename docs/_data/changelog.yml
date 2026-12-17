@@ -24,8 +24,9 @@
             Dependency updates.
     jenkins_plugin:
       version: 5.2.0
-      breaking_changes: |-
-        The plugin now requires a Jenkins controller with a minimum version of 2.568.
+      breaking_changes: 
+        text: |-
+          The plugin now requires a Jenkins controller with a minimum version of 2.568.
       improvements:
         - text: |-
             Dependency updates.
