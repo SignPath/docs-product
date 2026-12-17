@@ -8,7 +8,7 @@ description: Jenkins Plugin
 
 ## Prerequisites
 
-* The Jenkins plugin has been installed on the respective Jenkins instance (Jenkins 2.359 or higher are supported).
+* The Jenkins plugin has been installed on the respective Jenkins instance (Jenkins 2.568 or higher are supported).
 * A Pipeline Connector instance ([Contact our support team](https://signpath.io/support) for details) is configured to reach the Jenkins server.
 * The following plugins are installed on the Jenkins server: 
   * [Credentials binding](https://plugins.jenkins.io/credentials-binding/)
