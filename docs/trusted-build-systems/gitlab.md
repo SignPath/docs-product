@@ -31,7 +31,7 @@ We provide a `submit-signing-request` component that can be integrated into a Gi
 
 ```yaml
 include:
-  - component: gitlab.com/signpath/components/submit-signing-request@1.0.0
+  - component: gitlab.com/signpath/components/submit-signing-request@1
     inputs:
       organization_id: $[[ SIGNPATH_ORGANIZATION_ID ]] # CI/CD variable
       project_slug: MyComponentA
