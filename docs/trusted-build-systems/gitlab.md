@@ -27,7 +27,7 @@ The GitLab connector performs the following checks:
 
 ## Usage
 
-We provide a `submit-signing-request` component that can be integrated into a GitLab Pipeline:
+We provide a [`submit-signing-request` component](https://gitlab.com/explore/catalog/signpath/components?tab=components) that can be integrated into a GitLab Pipeline:
 
 ```yaml
 include:
