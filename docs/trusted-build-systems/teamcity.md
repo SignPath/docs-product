@@ -28,7 +28,7 @@ The TeamCity connector performs the following checks:
   * The build was actually performed by a TeamCity build configuration, not by some other entity in possession of the API token.
   *  [Origin metadata](/origin-verification) is provided by the TeamCity server, not the build script, and can therefore not be forged.
 * **Artifact integrity:** The artifact is published as an interim TeamCity artifact before it is submitted for signing. This ensures the actual provenance of the artifact.
-* **No [personal builds](https://www.jetbrains.com/help/teamcity/personal-build.html)**: Prevents siging of builds containing uncommitted changes.
+* **No [personal builds](https://www.jetbrains.com/help/teamcity/personal-build.html)**: Prevents signing of builds containing uncommitted changes.
 
 ## Usage
 
@@ -47,7 +47,7 @@ project {
             signPathSubmitSigningRequest {
                 connectorUrl = "https://your-teamcity-connector-instance-base.url"     
                 organizationId = "%SignPath.OrganizationId%"
-                apiToken = "<Signpath api token>"
+                apiToken = "credentialsJSON:<token id>" // secure value, never the plain-text token
                 projectSlug = "<SignPath project slug>"
                 signingPolicySlug = "<SignPath signing policy slug>"
                 inputArtifactPath = "path/to/your/artifact => tc_artifact_name"
@@ -74,17 +74,17 @@ Add a build step of type _SignPath: Submit Signing Request_
 |---------------------------------------------------|-------------------------------|---------------------------
 | `connectorUrl`                                    | (mandatory)                   | The base URL of the SignPath connector.
 | `organizationId`                                  | (mandatory)                   | The SignPath organization ID.
-| `apiToken`                                        | (mandatory)                   | The SignPath API token.
+| `apiToken`                                        | (mandatory)                   | The _API token_ for a user with submitter permissions in the specified project/signing policy. Do not store it in plain text in the versioned settings, use a secure value (`credentialsJSON:...`) or a password parameter instead.
 | `projectSlug`                                     | (mandatory)                   | The SignPath project slug.
 | `signingPolicySlug`                               | (mandatory)                   | The SignPath signing policy slug.
 | `artifactConfigurationSlug`                       |                               | The SignPath artifact configuration slug. If not specified, the default is used.
-| `inputArtifactPath`                               | (mandatory)                   | The path to the artifact to be signed. Both absolute paths and relative paths from the working directory are accepted. The artifact is published as an [interim artifact](#checks). You can also use the TeamCity syntax `<file_path> => <published_artifact_name>` to specify the name of the published artifact. (No directories, wildcards, or target archives supported.)
-| `waitForCompletion`                               | (mandatory)                   | If true, the action will wait for the signing request to complete. Defaults to `true`.
-| `outputArtifactPath`                              |                               | Path to where the signed artifact will be stored. Both absolute paths and relative paths from the working directory are accepted.
+| `inputArtifactPath`                               | (mandatory)                   | The path to the artifact to be signed. Both absolute paths and relative paths from the checkout directory are accepted, but the path must be located within the checkout directory. The artifact is published as an [interim artifact](#checks). You can also use the TeamCity syntax `<file_path> => <published_artifact_name>` to specify the name of the published artifact. (No directories, wildcards, commas, or target archives supported.)
+| `waitForCompletion`                               | `false`                       | If `true`, the build step will wait for the signing request to complete.
+| `outputArtifactPath`                              |                               | Path to where the signed artifact will be stored. Both absolute paths and relative paths from the checkout directory are accepted, but the path must be located within the checkout directory. Can only be set if `waitForCompletion` is `true`. If not specified, the signed artifact is not downloaded.
 | `parameters`                                      |                               | Multiline-string of values that map to [user-defined parameters](/artifact-configuration/syntax#parameters) in the Artifact Configuration. Use one line per parameter with the format `<name>: <value>`.
-| `waitForCompletionTimeoutInSeconds`               | `600`                         | Maximum time in seconds that the action will wait for the signing request to complete.
-| `serviceUnavailableTimeoutInSeconds`              | `600`                         | Total time in seconds that the action will wait for a single service call to succeed (across several retries).
-| `uploadAndDownloadSignedArtifactTimeoutInSeconds` | `300`                         | HTTP timeout used for upload or download of the artifact.Defaults to 5 minutes.
+| `waitForCompletionTimeoutInSeconds`               | `600`                         | Maximum time in seconds that the build step will wait for the signing request to complete. Must be at least 10.
+| `serviceUnavailableTimeoutInSeconds`              | `600`                         | Total time in seconds that the build step will wait for a single service call to succeed (across several retries). Must be at least 10.
+| `uploadAndDownloadTimeoutInSeconds`               | `300`                         | HTTP timeout used for upload or download of the artifact.
 | `publishUnsignedArtifactTimeoutInSeconds`         | `300`                         | Timeout used for publishing the unsigned artifact to the TeamCity server before sending the signing request.
 
 
@@ -92,7 +92,7 @@ Add a build step of type _SignPath: Submit Signing Request_
 
 After the build step is run, the following parameters will be available to subsequent build steps:
 
-- `signingRequestId`: ID of the created signing request
+- `signingRequestID`: ID of the created signing request
 - `signingRequestWebUrl`: URL of the signing request in SignPath UI
 - `signPathApiUrl`: SignPath API base URL
 - `signedArtifactDownloadUrl`: Download URL of the signed artifact in SignPath
