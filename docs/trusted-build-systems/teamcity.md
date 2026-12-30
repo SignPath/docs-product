@@ -10,9 +10,12 @@ description: TeamCity
 
 ### Self-hosted setup
 
-For SignPath to integrate with the TeamCity server, you have to deploy the **SignPath Pipeline Connector** container image in a location that can reach the TeamCity server and install the **SignPath TeamCity Plugin** providing the dedicated build runners.
+For SignPath to integrate with the TeamCity server, you need two components:
 
-Contact our [support](https://signpath.io/support) team for access to these components.
+* The **SignPath Pipeline Connector** container image, deployed in a location that can reach the TeamCity server. Contact our [support](https://signpath.io/support) team for access.
+* The **SignPath TeamCity Plugin**, which provides the build runner. It requires TeamCity 2024.07 or higher.
+
+To install the plugin, open _Administration > Plugins_ on your TeamCity server, select _Browse plugins repository_ and install [SignPath Code Signing](https://plugins.jetbrains.com/plugin/35759-signpath-code-signing) from the JetBrains Marketplace. If your TeamCity server cannot access the Marketplace, download the ZIP file from the plugin page and select _Upload plugin zip_ instead.
 
 ### On SignPath
 
