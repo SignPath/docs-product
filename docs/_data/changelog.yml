@@ -20,7 +20,7 @@
       improvements:
         - text: |-
             Dependency updates.
-    azure_devops_extesion:
+    azure_devops_extension:
       version: 4.6.0
       improvements:
         - text: |-
