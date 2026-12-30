@@ -10,19 +10,19 @@ description: TeamCity
 
 ### Self-hosted setup
 
-For SignPath to integrate with the TeamCity server, you have to deploy the **SignPath TeamCity Connector** container image in a location that can reach the TeamCity server and install the **SignPath TeamCity Plugin** providing the dedicated build runners.
+For SignPath to integrate with the TeamCity server, you have to deploy the **SignPath Pipeline Connector** container image in a location that can reach the TeamCity server and install the **SignPath TeamCity Plugin** providing the dedicated build runners.
 
 Contact our [support](https://signpath.io/support) team for access to these components.
 
 ### On SignPath
 
-1. Add a custom trusted build system and copy the _Trusted Build System Token_ to your TeamCity connector configuration.
+1. Add a custom trusted build system and copy the _Trusted Build System Token_ to your Pipeline Connector configuration.
 2. Link the trusted build system with all projects built on TeamCity.
 
 
 ## Checks performed by SignPath {#checks}
 
-The TeamCity connector performs the following checks:
+The Pipeline Connector performs the following checks:
 
 * **Control plane verification:** 
   * The build was actually performed by a TeamCity build configuration, not by some other entity in possession of the API token.
@@ -45,7 +45,7 @@ project {
         steps {
             // Other build steps ...
             signPathSubmitSigningRequest {
-                connectorUrl = "https://your-teamcity-connector-instance-base.url"     
+                connectorUrl = "https://<your Pipeline Connector>/TeamCity/<endpoint slug>"
                 organizationId = "%SignPath.OrganizationId%"
                 apiToken = "credentialsJSON:<token id>" // secure value, never the plain-text token
                 projectSlug = "<SignPath project slug>"
@@ -72,7 +72,7 @@ Add a build step of type _SignPath: Submit Signing Request_
 
 | Parameter                                         | Default Value                 | Description 
 |---------------------------------------------------|-------------------------------|---------------------------
-| `connectorUrl`                                    | (mandatory)                   | The base URL of the SignPath connector.
+| `connectorUrl`                                    | (mandatory)                   | The URL of the TeamCity endpoint of the Pipeline Connector: `https://<your Pipeline Connector>/TeamCity/<endpoint slug>`. The endpoint slug is defined in the configuration of the Pipeline Connector.
 | `organizationId`                                  | (mandatory)                   | The SignPath organization ID.
 | `apiToken`                                        | (mandatory)                   | The _API token_ for a user with submitter permissions in the specified project/signing policy. Do not store it in plain text in the versioned settings, use a secure value (`credentialsJSON:...`) or a password parameter instead.
 | `projectSlug`                                     | (mandatory)                   | The SignPath project slug.
